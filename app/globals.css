@@ -86,22 +86,33 @@
   letter-spacing: -0.015em;
 }
 
-/* Entrance animations */
+/* Keyframes */
 @keyframes fadeUpIn {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(22px);
+    filter: blur(3px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lineDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
 @keyframes modalReveal {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.985);
+    transform: translateY(16px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -109,38 +120,146 @@
   }
 }
 
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes crestFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Hero choreography */
 .animate-hero-in {
-  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeUpIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-hero-delay-1 {
-  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .animate-hero-delay-2 {
-  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 }
 
 .animate-hero-delay-3 {
-  animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+  animation: fadeUpIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.animate-line-draw {
+  transform-origin: left;
+  animation: lineDraw 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+/* Ambient architectural crest animations */
+.animate-orbit-slow {
+  animation: slowOrbit 56s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: slowOrbitReverse 72s linear infinite;
+}
+
+.animate-crest-float {
+  animation: crestFloat 7s ease-in-out infinite;
+}
+
+/* Card & modal transitions */
+.animate-card-in {
+  animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-modal-in {
-  animation: modalReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Scroll reveal helper */
-.reveal-hidden {
+.animate-backdrop-in {
+  animation: backdropFade 0.22s ease-out both;
+}
+
+/* Directional scroll-reveal states */
+.reveal-up-hidden {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(26px);
+  filter: blur(2px);
+}
+
+.reveal-left-hidden {
+  opacity: 0;
+  transform: translateX(-26px);
+  filter: blur(2px);
+}
+
+.reveal-right-hidden {
+  opacity: 0;
+  transform: translateX(26px);
+  filter: blur(2px);
+}
+
+.reveal-scale-hidden {
+  opacity: 0;
+  transform: scale(0.96);
+  filter: blur(2px);
 }
 
 .reveal-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-line-hidden {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.reveal-line-visible {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -152,14 +271,26 @@
   .animate-hero-delay-1,
   .animate-hero-delay-2,
   .animate-hero-delay-3,
-  .animate-modal-in {
+  .animate-line-draw,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-crest-float,
+  .animate-card-in,
+  .animate-modal-in,
+  .animate-backdrop-in {
     animation: none !important;
   }
 
-  .reveal-hidden,
-  .reveal-visible {
+  .reveal-up-hidden,
+  .reveal-left-hidden,
+  .reveal-right-hidden,
+  .reveal-scale-hidden,
+  .reveal-visible,
+  .reveal-line-hidden,
+  .reveal-line-visible {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

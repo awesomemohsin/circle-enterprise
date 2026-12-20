@@ -2,13 +2,21 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+export type RevealVariant = 'up' | 'left' | 'right' | 'scale' | 'line'
+
 type RevealProps = {
-  children: React.ReactNode
+  children?: React.ReactNode
   className?: string
   delayMs?: number
+  variant?: RevealVariant
 }
 
-export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
+export function Reveal({
+  children,
+  className = '',
+  delayMs = 0,
+  variant = 'up',
+}: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null)
   const [visible, setVisible] = useState(false)
 
@@ -25,18 +33,32 @@ export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold: 0.1, rootMargin: '0px 0px -36px 0px' },
     )
 
     observer.observe(el)
     return () => observer.disconnect()
   }, [])
 
+  const hiddenClass =
+    variant === 'left'
+      ? 'reveal-left-hidden'
+      : variant === 'right'
+        ? 'reveal-right-hidden'
+        : variant === 'scale'
+          ? 'reveal-scale-hidden'
+          : variant === 'line'
+            ? 'reveal-line-hidden'
+            : 'reveal-up-hidden'
+
+  const visibleClass =
+    variant === 'line' ? 'reveal-line-visible' : 'reveal-visible'
+
   return (
     <div
       ref={ref}
       style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
-      className={`${visible ? 'reveal-visible' : 'reveal-hidden'} ${className}`}
+      className={`${visible ? visibleClass : hiddenClass} ${className}`}
     >
       {children}
     </div>

@@ -121,15 +121,16 @@ export function BusinessGrid() {
 
       {/* Architectural Portfolio Grid */}
       <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-        {filteredCompanies.map((company) => (
+        {filteredCompanies.map((company, idx) => (
           <article
-            key={company.id}
-            className="group relative flex min-h-[270px] flex-col justify-between border-b border-r border-border bg-surface/55 p-7 transition-all duration-300 hover:bg-surface"
+            key={`${activeSector}-${company.id}`}
+            style={{ animationDelay: `${idx * 65}ms` }}
+            className="animate-card-in group relative flex min-h-[285px] flex-col justify-between border-b border-r border-border bg-surface/55 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:bg-surface hover:shadow-[0_18px_40px_rgba(16,36,56,0.06)]"
           >
             {/* Subtle top gold hover accent bar */}
             <span
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100"
+              className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-400 group-hover:scale-x-100"
             />
 
             <div>
@@ -191,13 +192,14 @@ export function BusinessGrid() {
       {/* Editorial Company Profile Modal */}
       {selectedCompany && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/65 p-4 backdrop-blur-sm sm:p-6"
+          className="animate-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-navy-deep/65 p-4 backdrop-blur-sm sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="company-modal-title"
           onClick={() => setSelectedId(null)}
         >
           <div
+            key={selectedCompany.id}
             className="animate-modal-in relative w-full max-w-2xl border border-border-strong bg-surface shadow-[0_32px_90px_rgba(11,25,40,0.35)]"
             onClick={(e) => e.stopPropagation()}
           >

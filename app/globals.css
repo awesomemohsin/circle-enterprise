@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-navy-deep: var(--navy-deep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --radius: 0;
+}
+
+:root {
+  color-scheme: light;
+  --background: #f5f1e8;
+  --surface: #fbf8f2;
+  --surface-muted: #ece6d9;
+  --foreground: #102438;
+  --primary: #102438;
+  --navy-deep: #0b1928;
+  --accent: #9c7d48;
+  --accent-soft: #c9ae7b;
+  --muted-foreground: #4a5866;
+  --border: #d9d1c3;
+  --border-strong: #c2b6a1;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* Subtle archival paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(16, 36, 56, 0.035) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+/* Subtle architectural grid lines for dark navy showcase */
+.navy-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(196, 168, 116, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(196, 168, 116, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Editorial display serif italic treatment */
+.serif-em {
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* Entrance animations */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-in {
+  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-delay-1 {
+  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-hero-delay-2 {
+  animation: fadeUpIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-hero-delay-3 {
+  animation: fadeUpIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.animate-modal-in {
+  animation: modalReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Scroll reveal helper */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-hero-in,
+  .animate-hero-delay-1,
+  .animate-hero-delay-2,
+  .animate-hero-delay-3,
+  .animate-modal-in {
+    animation: none !important;
+  }
+
+  .reveal-hidden,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

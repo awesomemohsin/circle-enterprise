@@ -16,6 +16,7 @@ export type Company = {
   capabilities: string[]
   logo: string
   monogram: string
+  website?: string
 }
 
 export const sectorFilters: { key: SectorKey; label: string }[] = [
@@ -36,6 +37,7 @@ export const companies: Company[] = [
     sectorKey: 'connectivity',
     logo: '/images/companies/Circle%20Network.webp',
     monogram: 'CN',
+    website: 'https://circlenetworkbd.net',
     overview:
       'Delivering high-speed fiber broadband connectivity built for reliability across residential communities and commercial workspaces.',
     capabilities: [
@@ -53,6 +55,7 @@ export const companies: Company[] = [
     sectorKey: 'connectivity',
     logo: '/images/companies/Windstream%20Communications%20Limited.webp',
     monogram: 'WC',
+    website: 'https://www.windstreamcommunication.net',
     overview:
       'Operating international internet gateway infrastructure that links Bangladesh’s digital ecosystem to global bandwidth and upstream transit.',
     capabilities: [
@@ -70,6 +73,7 @@ export const companies: Company[] = [
     sectorKey: 'connectivity',
     logo: '/images/companies/marix.webp',
     monogram: 'MN',
+    website: 'https://www.marixnetwork.com/',
     overview:
       'Providing dependable broadband access and modern network infrastructure designed to keep homes and commercial operations seamlessly connected.',
     capabilities: [
@@ -104,6 +108,7 @@ export const companies: Company[] = [
     sectorKey: 'consumer-agro',
     logo: '/images/companies/Parle%20Bangladesh.webp',
     monogram: 'PB',
+    website: 'https://parlebangladesh.com/',
     overview:
       'Dedicated fast-moving consumer goods distribution operations focused on everyday shelf availability and dependable trade partnerships.',
     capabilities: [
@@ -138,6 +143,7 @@ export const companies: Company[] = [
     sectorKey: 'engineering-interiors',
     logo: '/images/companies/Universe%20Interiors%20Ltd.webp',
     monogram: 'UI',
+    website: 'https://universeinteriors.com/',
     overview:
       'Designing and executing refined residential and corporate interior environments that balance architectural proportion, material craft, and daily function.',
     capabilities: [
@@ -155,6 +161,7 @@ export const companies: Company[] = [
     sectorKey: 'engineering-interiors',
     logo: '/images/companies/Infinity%20Engineering.webp',
     monogram: 'IE',
+    website: 'https://infinityengineeringbd.com/',
     overview:
       'Providing technical engineering solutions and factory services that support industrial uptime, operational safety, and manufacturing performance.',
     capabilities: [

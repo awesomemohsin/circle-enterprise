@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -305,7 +306,7 @@ export function BusinessGrid() {
                 <div className="mt-7 grid grid-cols-1 border-l border-t border-border bg-background/55 sm:grid-cols-3">
                   <div className="border-b border-r border-border px-4 py-3.5">
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      Parent Group
+                      Business Group
                     </p>
                     <p className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-semibold text-foreground">
                       <Building2 className="h-3.5 w-3.5 text-accent" />
@@ -353,23 +354,28 @@ export function BusinessGrid() {
 
                 {/* Action & Navigation Footer */}
                 <div className="mt-7 flex flex-col gap-3.5 border-t border-border pt-5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:pt-6">
-                  {selectedCompany.website ? (
-                    <a
-                      href={selectedCompany.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex w-full items-center justify-center gap-2.5 bg-primary px-5 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-background transition-all duration-300 hover:bg-accent sm:w-auto"
+                  <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                    {selectedCompany.website && (
+                      <a
+                        href={selectedCompany.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex w-full items-center justify-center gap-2 bg-primary px-4 py-2.5 text-[12px] font-semibold tracking-[0.02em] text-background transition-all duration-300 hover:bg-accent sm:w-auto"
+                      >
+                        <Globe className="h-3.5 w-3.5 text-accent-soft transition-colors group-hover:text-background" />
+                        <span>Visit Website</span>
+                        <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    )}
+                    <Link
+                      href={`/businesses/${selectedCompany.id}`}
+                      onClick={() => setSelectedId(null)}
+                      className="inline-flex w-full items-center justify-center gap-1.5 border border-border-strong bg-background px-4 py-2.5 text-[12px] font-semibold tracking-[0.02em] text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-background sm:w-auto"
                     >
-                      <Globe className="h-4 w-4 text-accent-soft transition-colors group-hover:text-background" />
-                      <span>Visit Official Website</span>
-                      <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  ) : (
-                    <div className="inline-flex items-center gap-2 text-[12.5px] font-medium text-muted-foreground">
-                      <Building2 className="h-4 w-4 text-accent" />
-                      <span>Part of Circle Enterprise · Bangladesh</span>
-                    </div>
-                  )}
+                      <span>Full Profile Page</span>
+                      <ArrowUpRight className="h-3.5 w-3.5 text-accent" />
+                    </Link>
+                  </div>
 
                   <div className="flex items-center justify-end gap-2">
                     <button

@@ -294,3 +294,31 @@
     transition: none !important;
   }
 }
+
+/* Executive print / PDF corporate profile output */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #102438 !important;
+  }
+
+  .reveal-up-hidden,
+  .reveal-left-hidden,
+  .reveal-right-hidden,
+  .reveal-scale-hidden {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+}

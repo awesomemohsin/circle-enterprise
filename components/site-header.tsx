@@ -9,9 +9,9 @@ import { ScrollProgress } from '@/components/scroll-progress'
 const navLinks = [
   { href: '#overview', id: 'overview', label: 'Overview' },
   { href: '#about', id: 'about', label: 'The Group' },
-  { href: '#businesses', id: 'businesses', label: 'Our Businesses' },
-  { href: '#presence', id: 'presence', label: 'Stewardship' },
-  { href: '#contact', id: 'contact', label: 'Presence' },
+  { href: '#businesses', id: 'businesses', label: 'Businesses' },
+  { href: '#heritage', id: 'heritage', label: 'Heritage' },
+  { href: '#contact', id: 'contact', label: 'Contact' },
 ]
 
 export function SiteHeader() {
@@ -82,7 +82,7 @@ export function SiteHeader() {
             : 'bg-background/75 backdrop-blur-sm border-b border-border/80'
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 sm:h-[72px] sm:px-8 lg:px-12 xl:h-20 xl:px-16">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 sm:h-[76px] sm:px-8 lg:px-12 xl:h-[84px] xl:px-16">
           <a
             href="#overview"
             className="group inline-flex items-center transition-opacity duration-200 hover:opacity-90"
@@ -94,7 +94,7 @@ export function SiteHeader() {
               width={2084}
               height={550}
               priority
-              className="h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.015] sm:h-9 lg:h-10 xl:h-11"
+              className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.015] sm:h-12 lg:h-[52px] xl:h-14"
             />
           </a>
 
@@ -170,13 +170,13 @@ export function SiteHeader() {
             >
               <div>
                 {/* Drawer Header */}
-                <div className="flex h-14 items-center justify-between border-b border-border bg-background/80 px-5 sm:h-[72px]">
+                <div className="flex h-16 items-center justify-between border-b border-border bg-background/80 px-5 sm:h-[76px]">
                   <Image
                     src="/landscape-logo.png"
                     alt="Circle Enterprise"
                     width={2084}
                     height={550}
-                    className="h-7 w-auto object-contain"
+                    className="h-10 w-auto object-contain"
                   />
                   <button
                     type="button"

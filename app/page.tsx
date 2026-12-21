@@ -1,11 +1,15 @@
 import Image from 'next/image'
-import { ArrowDownRight, ArrowUpRight, MapPin } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowDownRight, ArrowUpRight, MapPin, Quote } from 'lucide-react'
 import { AnimatedCounter } from '@/components/animated-counter'
 import { BusinessGrid } from '@/components/business-grid'
+import { ContactSection } from '@/components/contact-section'
 import { Reveal } from '@/components/reveal'
 import { SiteHeader } from '@/components/site-header'
 import {
   companies,
+  groupFootprint,
+  groupMilestones,
   groupPillars,
   operatingPrinciples,
 } from '@/lib/companies'
@@ -38,7 +42,7 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
                 <span className="text-[10px] font-semibold uppercase tracking-[0.13em] text-accent sm:text-[12px] sm:tracking-[0.16em]">
-                  Diversified Parent Group · Bangladesh
+                  Diversified Business Group · Bangladesh
                 </span>
               </div>
 
@@ -54,7 +58,7 @@ export default function HomePage() {
               </h1>
 
               <p className="animate-hero-delay-2 mt-3.5 max-w-[460px] text-[13.5px] leading-[1.64] text-muted-foreground sm:mt-5 sm:text-[15.5px] sm:leading-[1.72] xl:mt-7 xl:text-[16px] xl:leading-[1.75]">
-                A Dhaka-headquartered parent company uniting nine specialist
+                A Dhaka-headquartered business group uniting nine specialist
                 businesses across fiber connectivity, consumer distribution,
                 agribusiness, industrial engineering, interiors, and
                 institutional supply—alongside its own import and export
@@ -74,10 +78,10 @@ export default function HomePage() {
                   />
                 </a>
                 <a
-                  href="#about"
+                  href="#contact"
                   className="inline-flex items-center justify-center gap-1.5 border border-border-strong bg-surface/80 px-3 py-3 text-[11.5px] font-semibold tracking-[0.01em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-surface sm:gap-2 sm:px-6 sm:py-3.5 sm:text-[13px] xl:py-4"
                 >
-                  About the Group
+                  Corporate Inquiries
                 </a>
               </div>
 
@@ -123,13 +127,11 @@ export default function HomePage() {
                 />
 
                 <div className="relative flex h-[235px] w-full items-center justify-center overflow-hidden bg-gradient-to-br from-[#fdfbf7] via-[#f6f1e7] to-[#ece3d2] sm:h-[380px] md:h-[420px] lg:h-[460px] xl:h-[540px]">
-                  {/* Ambient radial champagne glow */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute h-[220px] w-[220px] rounded-full bg-[radial-gradient(circle,rgba(201,174,123,0.22)_0%,transparent_70%)] sm:h-[380px] sm:w-[380px]"
                   />
 
-                  {/* Subtle orbiting architectural rings */}
                   <div
                     aria-hidden="true"
                     className="animate-orbit-slow pointer-events-none absolute h-[185px] w-[185px] rounded-full border border-dashed border-accent/30 sm:h-[320px] sm:w-[320px] lg:h-[350px] lg:w-[350px] xl:h-[410px] xl:w-[410px]"
@@ -187,7 +189,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 01 / About the Group */}
+        {/* 01 / About the Group & Footprint */}
         <section
           id="about"
           className="mx-auto max-w-[1440px] px-4 py-11 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16 xl:py-28"
@@ -254,6 +256,30 @@ export default function HomePage() {
                   </Reveal>
                 ))}
               </div>
+
+              {/* Group Footprint & Scale Bar */}
+              <div className="mt-6 grid grid-cols-2 border-l border-t border-border bg-background/70 sm:mt-8 lg:grid-cols-4">
+                {groupFootprint.map((item, idx) => (
+                  <Reveal
+                    key={item.label}
+                    delayMs={idx * 80}
+                    variant="up"
+                    className="flex"
+                  >
+                    <div className="w-full border-b border-r border-border p-4 sm:p-5">
+                      <p className="font-serif text-[22px] font-semibold leading-none text-primary sm:text-[28px]">
+                        {item.value}
+                      </p>
+                      <p className="mt-1.5 text-[11.5px] font-semibold text-foreground sm:text-[12.5px]">
+                        {item.label}
+                      </p>
+                      <p className="mt-1 hidden text-[12px] leading-[1.5] text-muted-foreground sm:block">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -283,8 +309,8 @@ export default function HomePage() {
               <Reveal variant="right" delayMs={100}>
                 <p className="max-w-[400px] text-[13px] leading-[1.65] text-muted-foreground sm:text-[15px] sm:leading-[1.72]">
                   Nine specialist operating companies united under Circle
-                  Enterprise. Filter by sector or open any company to review its
-                  profile and operating scope.
+                  Enterprise. Filter by sector, visit a company website, or open
+                  its full profile.
                 </p>
               </Reveal>
             </div>
@@ -295,7 +321,79 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* 03 / Dark Navy Editorial Feature Band — Stewardship & Presence */}
+        {/* 03 / Leadership Note & Group Heritage Timeline */}
+        <section
+          id="heritage"
+          className="border-t border-border bg-background"
+          aria-labelledby="heritage-title"
+        >
+          <div className="mx-auto max-w-[1440px] px-4 py-11 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16 xl:py-28">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+              {/* Leadership Perspective */}
+              <Reveal variant="left" className="lg:col-span-5">
+                <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent sm:gap-3 sm:text-[12px]">
+                  <span className="tabular-nums">03</span>
+                  <span className="h-[1px] w-5 bg-accent sm:w-6" aria-hidden="true" />
+                  <span className="text-muted-foreground">
+                    Leadership &amp; Heritage
+                  </span>
+                </p>
+
+                <h2
+                  id="heritage-title"
+                  className="mt-3 font-serif text-[27px] font-semibold leading-[1.1] tracking-[-0.02em] text-foreground sm:mt-4 sm:text-[clamp(32px,3.8vw,48px)]"
+                >
+                  Guided by{' '}
+                  <em className="serif-em text-accent">steady stewardship.</em>
+                </h2>
+
+                <blockquote className="mt-6 border-l-2 border-accent bg-surface/80 p-5 sm:mt-8 sm:p-7">
+                  <Quote className="h-5 w-5 text-accent/70" aria-hidden="true" />
+                  <p className="mt-3 font-serif text-[18px] leading-[1.5] text-foreground sm:text-[21px]">
+                    “Lasting enterprises are built by serving real needs with
+                    consistency—earning trust across every household connected,
+                    every shipment delivered, and every mandate fulfilled.”
+                  </p>
+                  <footer className="mt-4 border-t border-border/70 pt-3 text-[11.5px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">
+                    Office of the Chairman · Circle Enterprise
+                  </footer>
+                </blockquote>
+              </Reveal>
+
+              {/* Four-Phase Group Evolution Timeline */}
+              <div className="lg:col-span-7">
+                <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
+                  {groupMilestones.map((milestone, idx) => (
+                    <Reveal
+                      key={milestone.phase}
+                      delayMs={idx * 95}
+                      variant="up"
+                      className="flex"
+                    >
+                      <div className="group relative w-full border-b border-r border-border bg-surface/55 p-5 transition-all duration-300 hover:bg-surface sm:p-6 lg:p-7">
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-accent transition-transform duration-400 group-hover:scale-x-100"
+                        />
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                          {milestone.phase}
+                        </span>
+                        <h3 className="mt-2.5 font-serif text-[18px] font-semibold leading-[1.25] text-foreground sm:mt-3 sm:text-[20px]">
+                          {milestone.title}
+                        </h3>
+                        <p className="mt-2 text-[13px] leading-[1.64] text-muted-foreground sm:text-[14px] sm:leading-[1.7]">
+                          {milestone.description}
+                        </p>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 04 / Dark Navy Editorial Feature Band — Stewardship */}
         <section
           id="presence"
           className="relative overflow-hidden bg-primary text-background navy-grid-pattern"
@@ -305,7 +403,6 @@ export default function HomePage() {
             aria-hidden="true"
             className="h-[1px] w-full bg-gradient-to-r from-transparent via-accent-soft/60 to-transparent"
           />
-          {/* Subtle ambient navy spotlight */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -left-24 top-1/2 h-[480px] w-[480px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,174,123,0.11)_0%,transparent_70%)]"
@@ -315,7 +412,7 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-12">
               <Reveal variant="left" className="lg:col-span-5">
                 <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent-soft sm:gap-3 sm:text-[12px]">
-                  <span className="tabular-nums">03</span>
+                  <span className="tabular-nums">04</span>
                   <span className="h-[1px] w-5 bg-accent-soft sm:w-6" aria-hidden="true" />
                   <span className="text-background/75">Group Stewardship</span>
                 </p>
@@ -376,33 +473,40 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* 05 / Corporate Inquiries & Contact */}
+        <section
+          id="contact"
+          className="border-t border-border bg-surface/40"
+          aria-labelledby="contact-title"
+        >
+          <div className="mx-auto max-w-[1440px] px-4 py-11 sm:px-8 sm:py-20 lg:px-12 lg:py-24 xl:px-16 xl:py-28">
+            <Reveal variant="up">
+              <ContactSection />
+            </Reveal>
+          </div>
+        </section>
       </main>
 
       {/* Executive Footer */}
-      <footer id="contact" className="border-t border-border bg-background">
-        <div className="mx-auto max-w-[1440px] px-4 pb-6 pt-10 sm:px-8 sm:pb-10 sm:pt-18 lg:px-12 lg:pt-20 xl:px-16 xl:pt-24">
+      <footer className="border-t border-border bg-background">
+        <div className="mx-auto max-w-[1440px] px-4 pb-6 pt-10 sm:px-8 sm:pb-10 sm:pt-16 lg:px-12 lg:pt-20 xl:px-16">
           <div className="grid grid-cols-1 gap-8 pb-8 sm:gap-12 sm:pb-14 lg:grid-cols-12 lg:pb-16">
             {/* Brand Statement */}
             <Reveal variant="up" className="lg:col-span-5">
-              <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent sm:gap-3 sm:text-[12px]">
-                <span className="tabular-nums">04</span>
-                <span className="h-[1px] w-5 bg-accent sm:w-6" aria-hidden="true" />
-                <span className="text-muted-foreground">Corporate Presence</span>
-              </p>
-
-              <div className="mt-4 sm:mt-6">
+              <div>
                 <Image
                   src="/landscape-logo.png"
                   alt="Circle Enterprise"
                   width={2084}
                   height={550}
-                  className="h-9 w-auto object-contain sm:h-12 xl:h-14"
+                  className="h-12 w-auto object-contain sm:h-14 xl:h-16"
                 />
               </div>
 
               <p className="mt-3.5 max-w-[390px] text-[13px] leading-[1.65] text-muted-foreground sm:mt-5 sm:text-[14.5px] sm:leading-[1.75]">
-                Parent company and diversified business group serving
-                Bangladesh’s commercial, industrial, and institutional markets.
+                A diversified Bangladesh business group serving commercial,
+                industrial, and institutional markets.
               </p>
 
               <div className="mt-4 inline-flex items-center gap-2 border border-border bg-surface px-3.5 py-2 text-[12px] font-medium text-foreground sm:mt-7 sm:gap-2.5 sm:px-4 sm:py-2.5 sm:text-[13px]">
@@ -411,7 +515,7 @@ export default function HomePage() {
               </div>
             </Reveal>
 
-            {/* Portfolio Quick Index */}
+            {/* Portfolio Quick Index (Direct to Dedicated Company Pages) */}
             <Reveal variant="up" delayMs={100} className="lg:col-span-5">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground sm:text-[12px]">
                 Portfolio Companies
@@ -419,8 +523,8 @@ export default function HomePage() {
               <ul className="mt-3.5 grid grid-cols-2 gap-x-4 gap-y-2 sm:mt-5 sm:gap-x-6 sm:gap-y-3">
                 {companies.map((company) => (
                   <li key={company.id}>
-                    <a
-                      href="#businesses"
+                    <Link
+                      href={`/businesses/${company.id}`}
                       className="group inline-flex items-center gap-2 text-[12px] text-muted-foreground transition-colors hover:text-foreground sm:gap-2.5 sm:text-[13.5px]"
                     >
                       <span className="text-[10px] font-semibold text-accent tabular-nums sm:text-[11px]">
@@ -429,7 +533,7 @@ export default function HomePage() {
                       <span className="truncate transition-transform duration-200 group-hover:translate-x-0.5">
                         {company.name}
                       </span>
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -458,12 +562,17 @@ export default function HomePage() {
                   </li>
                   <li>
                     <a href="#businesses" className="transition-colors hover:text-foreground">
-                      Our Businesses
+                      Businesses
                     </a>
                   </li>
                   <li>
-                    <a href="#presence" className="transition-colors hover:text-foreground">
-                      Stewardship
+                    <a href="#heritage" className="transition-colors hover:text-foreground">
+                      Heritage
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" className="transition-colors hover:text-foreground">
+                      Contact
                     </a>
                   </li>
                 </ul>
@@ -472,7 +581,7 @@ export default function HomePage() {
               <a
                 href="#overview"
                 aria-label="Back to top"
-                className="group inline-flex w-fit items-center gap-2 border border-border-strong bg-surface px-3.5 py-2 text-[12px] font-semibold tracking-[0.02em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-background sm:px-4 sm:py-2.5 sm:text-[12.5px]"
+                className="no-print group inline-flex w-fit items-center gap-2 border border-border-strong bg-surface px-3.5 py-2 text-[12px] font-semibold tracking-[0.02em] text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-background sm:px-4 sm:py-2.5 sm:text-[12.5px]"
               >
                 <span>Back to top</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-soft" />

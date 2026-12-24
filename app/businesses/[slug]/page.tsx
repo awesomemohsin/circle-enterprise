@@ -112,7 +112,7 @@ export default async function CompanyDetailPage({ params }: PageProps) {
           <div className="navy-grid-pattern flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-primary px-5 py-4 text-background sm:px-10">
             <div className="flex items-center gap-3">
               <span className="text-[12px] font-semibold tracking-[0.14em] text-accent-soft tabular-nums">
-                {company.index} / 0{companies.length}
+                {company.index} / {String(companies.length).padStart(2, '0')}
               </span>
               <span className="h-3.5 w-[1px] bg-white/20" />
               <span className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-background/85">

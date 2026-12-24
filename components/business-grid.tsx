@@ -22,6 +22,10 @@ import {
   type SectorKey,
 } from '@/lib/companies'
 
+function formatCount(n: number) {
+  return String(n).padStart(2, '0')
+}
+
 function formatDomain(url: string) {
   try {
     return new URL(url).hostname.replace(/^www\./, '')
@@ -112,7 +116,7 @@ export function BusinessGrid() {
                     isActive ? 'text-accent-soft' : 'text-accent'
                   }`}
                 >
-                  0{count}
+                  {formatCount(count)}
                 </span>
               </button>
             )
@@ -122,11 +126,11 @@ export function BusinessGrid() {
         <p className="text-[11.5px] text-muted-foreground sm:text-[13px]">
           Showing{' '}
           <span className="font-semibold text-foreground tabular-nums">
-            0{filteredCompanies.length}
+            {formatCount(filteredCompanies.length)}
           </span>{' '}
           of{' '}
           <span className="font-semibold text-foreground tabular-nums">
-            0{companies.length}
+            {formatCount(companies.length)}
           </span>{' '}
           operating companies
         </p>
@@ -251,7 +255,7 @@ export function BusinessGrid() {
               <div className="navy-grid-pattern relative flex items-center justify-between border-b border-white/10 bg-primary px-4 py-3.5 text-background sm:px-8 sm:py-4">
                 <div className="flex items-center gap-2.5 sm:gap-3">
                   <span className="text-[11px] font-semibold tracking-[0.14em] text-accent-soft tabular-nums sm:text-[12px]">
-                    {selectedCompany.index} / 0{companies.length}
+                    {selectedCompany.index} / {formatCount(companies.length)}
                   </span>
                   <span className="h-3.5 w-[1px] bg-white/20" />
                   <span className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-background/85 sm:text-[11.5px] sm:tracking-[0.14em]">

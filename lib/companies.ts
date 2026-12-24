@@ -4,6 +4,7 @@ export type SectorKey =
   | 'consumer-agro'
   | 'engineering-interiors'
   | 'institutional'
+  | 'healthcare'
 
 export type Company = {
   id: string
@@ -29,6 +30,7 @@ export const sectorFilters: { key: SectorKey; label: string }[] = [
   { key: 'consumer-agro', label: 'Consumer & Agro' },
   { key: 'engineering-interiors', label: 'Engineering & Interiors' },
   { key: 'institutional', label: 'Institutional' },
+  { key: 'healthcare', label: 'Healthcare' },
 ]
 
 export const companies: Company[] = [
@@ -264,6 +266,31 @@ export const companies: Company[] = [
       { label: 'Execution', value: 'Timely Delivery' },
     ],
   },
+  {
+    id: 'authentic-pharma',
+    index: '10',
+    name: 'Authentic Pharma',
+    shortDescription: 'Modern retail pharmacy and wellness essentials',
+    sector: 'Healthcare & Pharmacy',
+    sectorKey: 'healthcare',
+    logo: '/images/companies/Authentic%20Pharma.webp',
+    monogram: 'AP',
+    inquiryDepartment: 'Healthcare & Pharmacy',
+    overview:
+      'A modern full-format retail pharmacy offering verified prescription medicines, over-the-counter healthcare, personal wellness, and everyday care essentials under one roof.',
+    detailedSummary:
+      'Authentic Pharma brings a structured, customer-first retail pharmacy experience to everyday healthcare—combining genuine prescription dispensing, temperature-controlled storage, and a curated selection of wellness, mother-and-baby, and personal care products in a clean, organized shopping environment.',
+    capabilities: [
+      'Verified prescription & over-the-counter medicines',
+      'Curated wellness, nutrition, and personal care aisles',
+      'Temperature-controlled storage & authentic sourcing',
+    ],
+    highlights: [
+      { label: 'Format', value: 'Modern Retail Pharmacy' },
+      { label: 'Assurance', value: 'Verified Authentic Sourcing' },
+      { label: 'Range', value: 'Medicines & Wellness' },
+    ],
+  },
 ]
 
 export function getCompanyBySlug(slug: string): Company | undefined {
@@ -293,14 +320,14 @@ export const groupPillars = [
 
 export const groupFootprint = [
   {
-    value: '09',
+    value: '10',
     label: 'Operating Companies',
     detail: 'Specialist businesses across core real-economy sectors',
   },
   {
-    value: '05',
+    value: '06',
     label: 'Core Sectors',
-    detail: 'Connectivity, trade, consumer & agro, engineering, institutional',
+    detail: 'Connectivity, trade, consumer & agro, engineering, institutional, healthcare',
   },
   {
     value: 'ISO',

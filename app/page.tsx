@@ -19,7 +19,8 @@ const coreSectors = [
   'Import & Export',
   'FMCG & Agro',
   'Industrial Engineering',
-  'Interiors & Institutional Supply',
+  'Interiors & Institutional',
+  'Healthcare & Pharmacy',
 ]
 
 export default function HomePage() {
@@ -58,9 +59,9 @@ export default function HomePage() {
               </h1>
 
               <p className="animate-hero-delay-2 mt-3.5 max-w-[460px] text-[13.5px] leading-[1.64] text-muted-foreground sm:mt-5 sm:text-[15.5px] sm:leading-[1.72] xl:mt-7 xl:text-[16px] xl:leading-[1.75]">
-                A Dhaka-headquartered business group uniting nine specialist
+                A Dhaka-headquartered business group uniting ten specialist
                 businesses across fiber connectivity, consumer distribution,
-                agribusiness, industrial engineering, interiors, and
+                agribusiness, healthcare, industrial engineering, interiors, and
                 institutional supply—alongside its own import and export
                 operations.
               </p>
@@ -89,7 +90,7 @@ export default function HomePage() {
               <div className="animate-hero-delay-3 mt-6 grid grid-cols-3 border-t border-border pt-4 sm:mt-10 sm:pt-6 lg:mt-8 lg:pt-5 xl:mt-11 xl:pt-7">
                 <div className="pr-2 sm:pr-4">
                   <p className="font-serif text-[22px] font-semibold leading-none text-foreground sm:text-[32px] xl:text-[36px]">
-                    <AnimatedCounter target={9} />
+                    <AnimatedCounter target={10} />
                   </p>
                   <p className="mt-1.5 text-[10.5px] font-medium leading-snug text-muted-foreground sm:mt-2.5 sm:text-[12px]">
                     Portfolio Companies
@@ -97,7 +98,7 @@ export default function HomePage() {
                 </div>
                 <div className="border-l border-border px-2 sm:px-4">
                   <p className="font-serif text-[22px] font-semibold leading-none text-foreground sm:text-[32px] xl:text-[36px]">
-                    <AnimatedCounter target={5} />
+                    <AnimatedCounter target={6} />
                   </p>
                   <p className="mt-1.5 text-[10.5px] font-medium leading-snug text-muted-foreground sm:mt-2.5 sm:text-[12px]">
                     Core Sectors
@@ -308,7 +309,7 @@ export default function HomePage() {
 
               <Reveal variant="right" delayMs={100}>
                 <p className="max-w-[400px] text-[13px] leading-[1.65] text-muted-foreground sm:text-[15px] sm:leading-[1.72]">
-                  Nine specialist operating companies united under Circle
+                  Ten specialist operating companies united under Circle
                   Enterprise. Filter by sector, visit a company website, or open
                   its full profile.
                 </p>

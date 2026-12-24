@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react'
 import {
-  Building2,
   CheckCircle2,
   Clock,
-  FileDown,
+  Globe,
+  Loader2,
   MapPin,
   Send,
 } from 'lucide-react'
@@ -16,6 +16,7 @@ const departments = [
   'Trade, Consumer & Agro',
   'Engineering & Interiors',
   'Institutional & Contracting',
+  'Healthcare & Pharmacy',
 ]
 
 export function ContactSection() {
@@ -24,6 +25,8 @@ export function ContactSection() {
   const [email, setEmail] = useState('')
   const [department, setDepartment] = useState(departments[0])
   const [message, setMessage] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
   useEffect(() => {
@@ -35,10 +38,53 @@ export function ContactSection() {
     }
   }, [])
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!name.trim() || !email.trim() || !message.trim()) return
-    setSubmitted(true)
+
+    setError(null)
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
+
+    if (!accessKey) {
+      setError(
+        'Email delivery is not configured yet. Add NEXT_PUBLIC_WEB3FORMS_KEY to enable live submissions.',
+      )
+      return
+    }
+
+    setSubmitting(true)
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `[Circle Enterprise] ${department} inquiry from ${name}`,
+          from_name: name,
+          email,
+          organization: organization || 'Not provided',
+          department,
+          message,
+        }),
+      })
+
+      const data = (await res.json()) as { success?: boolean; message?: string }
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || 'Unable to send inquiry right now.')
+      }
+      setSubmitted(true)
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to send inquiry right now. Please try again.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   const handleReset = () => {
@@ -100,26 +146,21 @@ export function ContactSection() {
           </div>
 
           <div className="flex items-start gap-3.5 border-b border-r border-border bg-surface/65 p-4 sm:p-5">
-            <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+            <Globe className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                Corporate Profile Dossier
+                Operating Footprint
               </p>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="no-print mt-2 inline-flex items-center gap-2 border border-border-strong bg-background px-3.5 py-2 text-[12px] font-semibold tracking-[0.02em] text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-background cursor-pointer"
-              >
-                <FileDown className="h-3.5 w-3.5 text-accent" />
-                <span>Download / Print Profile (PDF)</span>
-              </button>
+              <p className="mt-1 text-[13.5px] font-semibold text-foreground sm:text-[14px]">
+                10 Companies · 06 Sectors · Nationwide Bangladesh
+              </p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Right Inquiry Form Column */}
-      <div className="no-print lg:col-span-7">
+      <div className="lg:col-span-7">
         <div className="border border-border-strong bg-surface p-5 shadow-[0_20px_60px_rgba(16,36,56,0.05)] sm:p-8 lg:p-9">
           {submitted ? (
             <div className="py-8 text-center sm:py-12">
@@ -241,16 +282,35 @@ export function ContactSection() {
                 />
               </div>
 
+              {error && (
+                <p
+                  role="alert"
+                  className="border border-red-300 bg-red-50/80 px-3.5 py-2.5 text-[12.5px] text-red-800"
+                >
+                  {error}
+                </p>
+              )}
+
               <div className="flex flex-col items-start justify-between gap-3 pt-1 sm:flex-row sm:items-center">
                 <p className="text-[11.5px] text-muted-foreground">
                   Directed to the relevant Circle Enterprise operating desk.
                 </p>
                 <button
                   type="submit"
-                  className="group inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-background transition-all duration-300 hover:bg-accent sm:w-auto cursor-pointer"
+                  disabled={submitting}
+                  className="group inline-flex w-full items-center justify-center gap-2 bg-primary px-6 py-3 text-[12.5px] font-semibold tracking-[0.02em] text-background transition-all duration-300 hover:bg-accent disabled:opacity-60 sm:w-auto cursor-pointer"
                 >
-                  <span>Submit Inquiry</span>
-                  <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Inquiry</span>
+                      <Send className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    </>
+                  )}
                 </button>
               </div>
             </form>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Circle Enterprise',
   },
   description:
-    'Circle Enterprise is a Bangladesh-based business group uniting nine specialist companies across connectivity, consumer distribution, agribusiness, engineering, interiors, and institutional supply.',
+    'Circle Enterprise is a Bangladesh-based business group uniting ten specialist companies across connectivity, consumer distribution, agribusiness, healthcare, engineering, interiors, and institutional supply.',
   keywords: [
     'Circle Enterprise',
     'Circle Enterprise Bangladesh',
@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     'Universe Interiors Ltd',
     'Infinity Engineering',
     'M/S. Farid Enterprise',
+    'Authentic Pharma',
     'Dhaka business group',
   ],
   openGraph: {
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     siteName: 'Circle Enterprise',
     title: 'Circle Enterprise | Diversified Business Group · Bangladesh',
     description:
-      'A Dhaka-headquartered business group uniting nine specialist companies across connectivity, trade, consumer distribution, agribusiness, engineering, interiors, and institutional supply.',
+      'A Dhaka-headquartered business group uniting ten specialist companies across connectivity, trade, consumer distribution, agribusiness, healthcare, engineering, interiors, and institutional supply.',
     images: [
       {
         url: '/portrait-logo.png',
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Circle Enterprise',
     description:
-      'A Dhaka-headquartered business group uniting nine specialist companies across Bangladesh.',
+      'A Dhaka-headquartered business group uniting ten specialist companies across Bangladesh.',
     images: ['/portrait-logo.png'],
   },
   robots: {
